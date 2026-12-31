@@ -3,10 +3,7 @@ package com.back.boundedContext.post.in;
 import com.back.boundedContext.post.app.facade.PostFacade;
 import com.back.shared.post.dto.post.PostInfo;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -16,6 +13,20 @@ import java.util.List;
 public class ApiV1PostController {
 
     private final PostFacade postFacade;
+
+    @PostMapping
+    public PostInfo write(
+            @RequestParam String username,
+            @RequestParam String title,
+            @RequestParam String content
+    ) {
+        var author = postFacade.findMemberByUsername(username)
+                .orElseThrow();
+
+        var result = postFacade.write(author, title, content);
+
+        return PostInfo.fromPost(result.getData());
+    }
 
     @GetMapping
     public List<PostInfo> getItems() {

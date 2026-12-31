@@ -17,6 +17,8 @@ custom:
 server:
   port: 8080
 spring:
+  elasticsearch:
+    uris: http://localhost:9200
   kafka:
     producer:
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer

@@ -8,6 +8,7 @@ import com.back.boundedContext.post.domain.PostMember;
 import com.back.global.exception.DomainException;
 import com.back.global.rsData.RsData;
 import com.back.shared.member.dto.MemberInfo;
+import com.back.shared.post.dto.post.PostCreatedPayload;
 import com.back.shared.post.dto.post.PostInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,13 @@ public class PostFacade {
     @Transactional
     public RsData<Post> write(PostMember author, String title, String content) {
         return postWriteUseCase.write(author, title, content);
+    }
+
+    public List<PostCreatedPayload> getSearchItems() {
+        return postQueryService.findAll()
+                .stream()
+                .map(PostCreatedPayload::fromPost)
+                .toList();
     }
 
     public long count() {
